@@ -1,8 +1,12 @@
 import Link from "next/link";
-import PFLogoIcon from "@/public/printforge-logo-icon.svg";
-import PFLogo from "@/public/printforge-logo.svg";
+// import PFLogoIcon from "@/public/printforge-logo-icon.svg";
+// import PFLogo from "@/public/printforge-logo.svg";
+import NavLink from "./NavLink";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
     <header className="flex justify-between px-4 py-3">
       <Link href="/" className="text-gray-800 text-4xl">
@@ -10,11 +14,15 @@ export default function Navbar() {
       </Link>
       <nav>
         <ul className="flex gap-3 items-center text-gray-800">
-          <li className="text-orange-500 border-b-2 py-1 border-amber-600">
-            <Link href="/3d-models">3D Models</Link>
+          <li className=" border-b-2 py-1 border-amber-600">
+            <NavLink href="/3d-models" isActive={pathname === "/3d-models"}>
+              3D Models
+            </NavLink>
           </li>
           <li>
-            <Link href="/about">About</Link>
+            <NavLink href="/about" isActive={pathname === "/about"}>
+              About
+            </NavLink>
           </li>
         </ul>
       </nav>
