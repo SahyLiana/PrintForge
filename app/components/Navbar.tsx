@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 // import PFLogoIcon from "@/public/printforge-logo-icon.svg";
 // import PFLogo from "@/public/printforge-logo.svg";
@@ -14,8 +15,11 @@ export default function Navbar() {
       </Link>
       <nav>
         <ul className="flex gap-3 items-center text-gray-800">
-          <li className=" border-b-2 py-1 border-amber-600">
-            <NavLink href="/3d-models" isActive={pathname === "/3d-models"}>
+          <li className="  py-1 ">
+            <NavLink
+              href="/3d-models"
+              isActive={pathname.startsWith("/3d-models")}
+            >
               3D Models
             </NavLink>
           </li>
